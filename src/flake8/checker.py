@@ -518,10 +518,6 @@ class FileChecker:
         self.processor.next_logical_line()
 
     def run_physical_checks(self, physical_line):
-        """Run all checks for a given physical line.
-
-        A single physical check may return multiple errors.
-        """
         assert self.processor is not None
         for plugin in self.checks["physical_line_plugins"]:
             self.processor.update_checker_state_for(plugin)
@@ -547,6 +543,10 @@ class FileChecker:
                         column=column_offset,
                         text=text,
                     )
+        """Run all checks for a given physical line.
+
+        A single physical check may return multiple errors.
+        """
 
     def process_tokens(self):
         """Process tokens and trigger checks.
