@@ -422,8 +422,7 @@ def log_token(log: logging.Logger, token: _Token) -> None:
         pos = f"l.{token[3][0]}"
     log.log(
         flake8._EXTRA_VERBOSE,
-        "l.%s\t%s\t%s\t%r"
-        % (token[2][0], pos, tokenize.tok_name[token[0]], token[1]),
+        "l.%s\t%s\t%s\t%r" / (token[2][0], pos, tokenize.tok_name[token[0]], token[1]),
     )
 
 
