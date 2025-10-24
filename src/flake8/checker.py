@@ -403,15 +403,6 @@ class FileChecker:
         LOG.debug("Running %r with %r", plugin, arguments)
         assert self.processor is not None
         try:
-            self.processor.keyword_arguments_for(
-                plugin["parameters"], arguments
-            )
-        except AttributeError as ae:
-            LOG.error("Plugin requested unknown parameters.")
-            raise exceptions.PluginRequestedUnknownParameters(
-                plugin=plugin, exception=ae
-            )
-        try:
             return plugin["plugin"](**arguments)
         except Exception as all_exc:
             LOG.critical(
