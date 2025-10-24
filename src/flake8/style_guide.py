@@ -527,62 +527,6 @@ class StyleGuide:
         """
         return self.decider.decision_for(code)
 
-    def handle_error(
-        self,
-        code: str,
-        filename: str,
-        line_number: int,
-        column_number: Optional[int],
-        text: str,
-        physical_line: Optional[str] = None,
-    ) -> int:
-        """Handle an error reported by a check.
-
-        :param str code:
-            The error code found, e.g., E123.
-        :param str filename:
-            The file in which the error was found.
-        :param int line_number:
-            The line number (where counting starts at 1) at which the error
-            occurs.
-        :param int column_number:
-            The column number (where counting starts at 1) at which the error
-            occurs.
-        :param str text:
-            The text of the error message.
-        :param str physical_line:
-            The actual physical line causing the error.
-        :returns:
-            1 if the error was reported. 0 if it was ignored. This is to allow
-            for counting of the number of errors found that were not ignored.
-        :rtype:
-            int
-        """
-        disable_noqa = self.options.disable_noqa
-        # NOTE(sigmavirus24): Apparently we're provided with 0-indexed column
-        # numbers so we have to offset that here. Also, if a SyntaxError is
-        # caught, column_number may be None.
-        if not column_number:
-            column_number = 0
-        error = Violation(
-            code,
-            filename,
-            line_number,
-            column_number + 1,
-            text,
-            physical_line,
-        )
-        error_is_selected = (
-            self.should_report_error(error.code) is Decision.Selected
-        )
-        is_not_inline_ignored = error.is_inline_ignored(disable_noqa) is False
-        is_included_in_diff = error.is_in(self._parsed_diff)
-        if error_is_selected and is_not_inline_ignored and is_included_in_diff:
-            self.formatter.handle(error)
-            self.stats.record(error)
-            return 1
-        return 0
-
     def add_diff_ranges(self, diffinfo: Dict[str, Set[int]]) -> None:
         """Update the StyleGuide to filter out information not in the diff.
 
