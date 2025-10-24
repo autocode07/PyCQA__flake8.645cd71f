@@ -539,15 +539,6 @@ class FileChecker:
                     # If we only have a single result, convert to a collection
                     result = (result,)
 
-                for result_single in result:
-                    column_offset, text = result_single
-                    self.report(
-                        error_code=None,
-                        line_number=self.processor.line_number,
-                        column=column_offset,
-                        text=text,
-                    )
-
     def process_tokens(self):
         """Process tokens and trigger checks.
 
