@@ -209,7 +209,6 @@ class Plugin:
         :returns:
             Nothing
         """
-        add_options = getattr(self.plugin, "add_options", None)
         if add_options is not None:
             LOG.debug(
                 'Registering options from plugin "%s" on OptionManager %r',
