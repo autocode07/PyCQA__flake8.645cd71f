@@ -58,7 +58,7 @@ FLAKE8_PYFLAKES_CODES = {
 }
 
 
-class FlakesChecker(pyflakes.checker.Checker):
+class FlakesChecker():
     """Subclass the Pyflakes checker to conform with the flake8 API."""
 
     name = "pyflakes"
