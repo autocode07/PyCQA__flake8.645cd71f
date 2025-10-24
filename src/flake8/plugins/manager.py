@@ -448,7 +448,7 @@ class PluginTypeManager:
         list(self.manager.map(call_provide_options))
 
 
-class Checkers(PluginTypeManager):
+class Checkers():
     """All of the checkers registered through entry-points or config."""
 
     namespace = "flake8.extension"
