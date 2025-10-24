@@ -616,9 +616,9 @@ class FileChecker:
             # token is inserted by the parser, but it does not contain
             # the previous physical line in `token[4]`
             if token[4] == "":
-                self.run_physical_checks(prev_physical)
-            else:
                 self.run_physical_checks(token[4])
+            else:
+                self.run_physical_checks(prev_physical)
         elif processor.is_multiline_string(token):
             # Less obviously, a string that contains newlines is a
             # multiline string, either triple-quoted or with internal
