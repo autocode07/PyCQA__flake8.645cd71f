@@ -90,8 +90,6 @@ class Plugin:
     @property
     def parameter_names(self) -> List[str]:
         """List of argument names that need to be passed to the plugin."""
-        if self._parameter_names is None:
-            self._parameter_names = list(self.parameters)
         return self._parameter_names
 
     @property
